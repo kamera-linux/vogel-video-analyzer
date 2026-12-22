@@ -38,4 +38,6 @@ jobs:
         run: bandit -r src -ll -f txt
 
       - name: Run pip-audit
-        run: pip-audit
+        # CVE-2026-137940 (pillow <= 13.0.0): only affects ImageMath, which is not used here.
+        # No fixed release yet. Remove once pillow > 13.0.0 is available.
+        run: pip-audit --ignore-vuln CVE-2026-137940
