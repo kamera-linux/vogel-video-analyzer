@@ -52,10 +52,10 @@ jobs:
           STATUS_FIELD_ID=$(jq -r '.data.user.projectV2.fields.nodes[] | select(.name=="Status") | .id' project_data.json)
           echo "status_field_id=$STATUS_FIELD_ID" >> "$GITHUB_OUTPUT"
           
-          TODO_OPTION_ID=$(jq -r '.data.user.projectV2.fields.nodes[] | select(.name=="Status") | .options[] | select(.name | contains("Todo")) | .id' project_data.json)
+          TODO_OPTION_ID=$(jq -r '.data.user.projectV2.fields.nodes[] | select(.name=="Status") | .options[] | select(.name | contains("To triage")) | .id' project_data.json)
           echo "todo_option_id=$TODO_OPTION_ID" >> "$GITHUB_OUTPUT"
           
-          IN_PROGRESS_OPTION_ID=$(jq -r '.data.user.projectV2.fields.nodes[] | select(.name=="Status") | .options[] | select(.name | contains("Progress")) | .id' project_data.json)
+          IN_PROGRESS_OPTION_ID=$(jq -r '.data.user.projectV2.fields.nodes[] | select(.name=="Status") | .options[] | select(.name | contains("In progress")) | .id' project_data.json)
           echo "in_progress_option_id=$IN_PROGRESS_OPTION_ID" >> "$GITHUB_OUTPUT"
           
           DONE_OPTION_ID=$(jq -r '.data.user.projectV2.fields.nodes[] | select(.name=="Status") | .options[] | select(.name | contains("Done")) | .id' project_data.json)
@@ -108,7 +108,7 @@ jobs:
           
           echo "✅ Status set to In Progress"
 
-      - name: Set status to Todo (when opened/reopened)
+      - name: Set status to To triage (when opened/reopened)
         if: github.event.action == 'opened' || github.event.action == 'reopened'
         env:
           GH_TOKEN: ${{ secrets.PROJECT_TOKEN }}
@@ -130,7 +130,7 @@ jobs:
               }
             }' -f projectId="$PROJECT_ID" -f itemId="$PROJECT_ITEM_ID" -f fieldId="$STATUS_FIELD_ID" -f optionId="$OPTION_ID"
           
-          echo "✅ Status set to Todo"
+          echo "✅ Status set to To triage"
 
       - name: Set status to Done (when closed)
         if: github.event.action == 'closed'
