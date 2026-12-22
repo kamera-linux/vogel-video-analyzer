@@ -71,7 +71,7 @@ hailo = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/kamera-linux/vogel-video-analyzer"
+Homepage = "https://kamera-linux.de/vogel-video-analyzer/"
 Documentation = "https://github.com/kamera-linux/vogel-video-analyzer#readme"
 Repository = "https://github.com/kamera-linux/vogel-video-analyzer"
 Issues = "https://github.com/kamera-linux/vogel-video-analyzer/issues"

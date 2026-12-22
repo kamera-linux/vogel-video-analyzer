@@ -4,6 +4,8 @@
 
 **Sprachen:** [🇬🇧 English](README.md) | [🇩🇪 Deutsch](README.de.md) | [🇯🇵 日本語](README.ja.md)
 
+> 🌐 **Projektseite mit Bildern:** [kamera-linux.de/vogel-video-analyzer](https://kamera-linux.de/vogel-video-analyzer/)
+
 <p align="left">
   <a href="https://pypi.org/project/vogel-video-analyzer/"><img alt="PyPI version" src="https://img.shields.io/pypi/v/vogel-video-analyzer.svg"></a>
   <a href="https://pypi.org/project/vogel-video-analyzer/"><img alt="Python Versions" src="https://img.shields.io/pypi/pyversions/vogel-video-analyzer.svg"></a>
